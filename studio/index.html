@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>爱恩斯坦棋 · 新版</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="rules.js"></script>
+  <script defer src="ai.js"></script>
+  <script defer src="launch.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="victory.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <div class="brand"><span data-icon="dice"></span> EINSTEIN CHESS</div>
+      <div class="top-tools">
+        <a href="../index.html">旧版</a>
+        <button id="music-toggle" class="quiet" type="button" aria-label="背景音乐" aria-pressed="false">音乐</button>
+        <button id="help" class="quiet"><span data-icon="help"></span> 游戏规则</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <h1 id="game-title" aria-label="爱恩斯坦棋"><span aria-hidden="true">爱</span><span aria-hidden="true">恩</span><span aria-hidden="true">斯</span><span aria-hidden="true">坦</span><span aria-hidden="true">棋</span></h1>
+      <p>掷骰选子，抢先抵达对方角点。</p>
+    </section>
+    <div class="layout">
+      <section class="panel arena" aria-labelledby="board-title">
+        <header class="panel-head">
+          <h2 id="board-title"><span data-icon="grid"></span> 对弈棋盘</h2>
+          <span class="tag">5 × 5</span>
+        </header>
+        <div class="board-wrap">
+          <div class="x-axis" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          <div class="y-axis" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          <div id="board" class="board" role="group" aria-label="五乘五棋盘"></div>
+        </div>
+        <footer class="legend">
+          <span><i class="dot red"></i> 红方 <small id="red-count">6 / 6</small></span>
+          <span><i class="dot blue"></i> 蓝方 <small id="blue-count">6 / 6</small></span>
+          <span class="corner-key"><span data-icon="target"></span> 目标角点</span>
+        </footer>
+      </section>
+      <aside class="sidebar">
+        <section class="panel status" aria-labelledby="status-title">
+          <header class="panel-head"><h2 id="status-title"><span data-icon="dice"></span> 对局状态</h2><span class="tag" id="mode">人机 · 标准</span></header>
+          <div class="status-body">
+            <div class="turn-block">
+              <div><div class="eyebrow" id="round">对局设置</div><h3 id="turn">选择你的阵营</h3><p id="detail">先手由系统随机决定</p></div>
+              <div id="die" class="die" aria-label="尚未掷骰"></div>
+            </div>
+            <div id="setup">
+              <div class="sides" role="group" aria-label="选择阵营">
+                <button data-side="1" aria-pressed="true"><i class="dot red"></i> 红方 <small>↘</small></button>
+                <button data-side="-1" aria-pressed="false"><i class="dot blue"></i> 蓝方 <small>↖</small></button>
+              </div>
+              <button class="primary wide" id="start"><span data-icon="play"></span> 开始新局 <span class="end">↗</span></button>
+              <button class="wide" id="resume" hidden><span data-icon="play"></span> 继续游戏</button>
+            </div>
+            <div id="in-game" hidden>
+              <div class="available"><span>可移动棋子</span><span id="eligible"></span></div>
+              <p id="notice" role="status"></p>
+              <button class="wide" id="undo"><span data-icon="undo"></span> 悔棋 <small id="undo-left" class="end"></small></button>
+            </div>
+          </div>
+        </section>
+        <section class="panel log-panel" aria-labelledby="log-title">
+          <header class="panel-head"><h2 id="log-title"><span data-icon="list"></span> 走棋记录</h2><span class="tag" id="move-count">0 步</span></header>
+          <ol id="log"></ol>
+          <p class="empty" id="empty">开局后的走棋会显示在这里</p>
+        </section>
+        <div class="actions" aria-label="对局操作">
+          <button id="save"><span data-icon="save"></span> 保存</button>
+          <button id="load"><span data-icon="folder"></span> 读取</button>
+          <button id="exit" disabled><span data-icon="exit"></span> 退出对局</button>
+        </div>
+        <div id="flash" role="status"></div>
+      </aside>
+    </div>
+  </main>
+  <div id="launch" class="launch" aria-hidden="true" hidden>开局</div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <form method="dialog">
+      <button class="close quiet" value="cancel" aria-label="关闭" data-icon="close" autofocus></button>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <div class="dialog-actions"><button id="cancel" value="cancel">取消</button><button id="confirm" value="confirm" class="primary">确定</button></div>
+    </form>
+  </dialog>
+  <audio id="background-music" src="background.wav" loop preload="auto" hidden></audio>
+</body>
+</html>
